@@ -1,0 +1,73 @@
+/*
+ * main.h
+ *
+ *  Created on: 13-Dec-2026
+ *      Author: sumit
+ */
+
+#ifndef MAIN_H_
+#define MAIN_H_
+
+#define TIM2_BASE_ADDR                  0x40000000U
+#define RCC_BASE_ADDR                   0x40021000U
+#define GPIOA_BASE_ADDR                 0x40010800U
+#define NVIC_BASE_ADDR                  0xE000E100U
+#define AFIO_BASE_ADDR                  0x40010000U
+
+typedef struct {
+	volatile uint32_t GPIOx_CRL;
+	volatile uint32_t GPIOx_CRH;
+	volatile uint32_t GPIOx_IDR;
+	volatile uint32_t GPIOx_ODR;
+	volatile uint32_t GPIOx_BSRR;
+	volatile uint32_t GPIOx_BRR;
+	volatile uint32_t GPIOx_LCKR;
+} GPIOA_REG;
+
+typedef struct {
+	volatile uint32_t RCC_CR;
+	volatile uint32_t RCC_CFGR;
+	volatile uint32_t RCC_CIR;
+	volatile uint32_t RCC_APB2RSTR;
+	volatile uint32_t RCC_APB1RSTR;
+	volatile uint32_t RCC_AHBENR;
+	volatile uint32_t RCC_APB2ENR;
+	volatile uint32_t RCC_APB1ENR;
+	volatile uint32_t RCC_BDCR;
+	volatile uint32_t RCC_CSR;
+	volatile uint32_t RCC_AHBSTR;
+	volatile uint32_t RCC_CFGR2;
+} RCC_REG;
+
+typedef struct {
+	volatile uint32_t TIMx_CR1;
+	volatile uint32_t TIMx_CR2;
+	volatile uint32_t TIMx_SMCR;
+	volatile uint32_t TIMx_DIER;
+	volatile uint32_t TIMx_SR;
+	volatile uint32_t TIMx_EGR;
+	volatile uint32_t TIMx_CCMR1;
+	volatile uint32_t TIMx_CCMR2;
+	volatile uint32_t TIMx_CCER;
+	volatile uint32_t TIMx_CNT;
+	volatile uint32_t TIMx_PSC;
+	volatile uint32_t TIMx_ARR;
+	volatile uint32_t reserved0;
+	volatile uint32_t TIMx_CCR1;
+	volatile uint32_t TIMx_CCR2;
+	volatile uint32_t TIMx_CCR3;
+	volatile uint32_t TIMx_CCR4;
+	volatile uint32_t reserved1;
+	volatile uint32_t TIMx_DCR;
+	volatile uint32_t TIMx_DMAR;
+} TIMER_REG;
+
+#define RCC                ((RCC_REG*)RCC_BASE_ADDR)
+#define TIM2             ((TIMER_REG*)TIM2_BASE_ADDR)
+#define GPIOA            ((GPIOA_REG*)GPIOA_BASE_ADDR)
+#define NVIC_ISER0       ((volatile uint32_t*)NVIC_BASE_ADDR)
+#define NVIC_ICER0 		((volatile uint32_t*)(NVIC_BASE_ADDR + 0x080))
+#define AFIO_EVCR        ((volatile uint32_t*)AFIO_BASE_ADDR)
+#define AFIO_MAPR        ((volatile uint32_t*)(AFIO_BASE_ADDR + 0x04))
+
+#endif /* MAIN_H_ */
