@@ -13,6 +13,7 @@
 #define GPIOA_BASE_ADDR                 0x40010800U
 #define NVIC_BASE_ADDR                  0xE000E100U
 #define AFIO_BASE_ADDR                  0x40010000U
+#define TIM3_BASE_ADDR                  0x40000400U
 
 typedef struct {
 	volatile uint32_t GPIOx_CRL;
@@ -69,5 +70,6 @@ typedef struct {
 #define NVIC_ICER0 		((volatile uint32_t*)(NVIC_BASE_ADDR + 0x080))
 #define AFIO_EVCR        ((volatile uint32_t*)AFIO_BASE_ADDR)
 #define AFIO_MAPR        ((volatile uint32_t*)(AFIO_BASE_ADDR + 0x04))
+#define TIM3             ((TIMER_REG*)TIM3_BASE_ADDR)
 
 #endif /* MAIN_H_ */
