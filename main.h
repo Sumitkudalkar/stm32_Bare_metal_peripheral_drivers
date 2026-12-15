@@ -14,6 +14,7 @@
 #define NVIC_BASE_ADDR                  0xE000E100U
 #define AFIO_BASE_ADDR                  0x40010000U
 #define TIM3_BASE_ADDR                  0x40000400U
+#define ADC1_BASE_ADDR                  0x40012400U
 
 typedef struct {
 	volatile uint32_t GPIOx_CRL;
@@ -63,6 +64,29 @@ typedef struct {
 	volatile uint32_t TIMx_DMAR;
 } TIMER_REG;
 
+typedef struct {
+	volatile uint32_t ADC_SR;
+	volatile uint32_t ADC_CR1;
+	volatile uint32_t ADC_CR2;
+	volatile uint32_t ADC_SMPR1;
+	volatile uint32_t ADC_SMPR2;
+	volatile uint32_t ADC_JOFR1;
+	volatile uint32_t ADC_JOFR2;
+	volatile uint32_t ADC_JOFR3;
+	volatile uint32_t ADC_JOFR4;
+	volatile uint32_t ADC_HTR;
+	volatile uint32_t ADC_LTR;
+	volatile uint32_t ADC_SQR1;
+	volatile uint32_t ADC_SQR2;
+	volatile uint32_t ADC_SQR3;
+	volatile uint32_t ADC_JSQR;
+	volatile uint32_t ADC_JDR1;
+	volatile uint32_t ADC_JDR2;
+	volatile uint32_t ADC_JDR3;
+	volatile uint32_t ADC_JDR4;
+	volatile uint32_t ADC_DR;
+} ADC_REG;
+
 #define RCC                ((RCC_REG*)RCC_BASE_ADDR)
 #define TIM2             ((TIMER_REG*)TIM2_BASE_ADDR)
 #define GPIOA            ((GPIOA_REG*)GPIOA_BASE_ADDR)
@@ -71,5 +95,5 @@ typedef struct {
 #define AFIO_EVCR        ((volatile uint32_t*)AFIO_BASE_ADDR)
 #define AFIO_MAPR        ((volatile uint32_t*)(AFIO_BASE_ADDR + 0x04))
 #define TIM3             ((TIMER_REG*)TIM3_BASE_ADDR)
-
+#define ADC1             ((ADC_REG*)ADC1_BASE_ADDR)
 #endif /* MAIN_H_ */
