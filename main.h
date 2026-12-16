@@ -96,5 +96,5 @@ typedef struct {
 #define AFIO_MAPR        ((volatile uint32_t*)(AFIO_BASE_ADDR + 0x04))
 #define TIM3             ((TIMER_REG*)TIM3_BASE_ADDR)
 #define ADC1             ((ADC_REG*)ADC1_BASE_ADDR)
-#define TIM3             ((TIMER_REG*)TIM3_BASE_ADDR)
+
 #endif /* MAIN_H_ */
