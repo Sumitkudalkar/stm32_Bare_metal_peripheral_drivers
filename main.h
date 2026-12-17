@@ -15,6 +15,7 @@
 #define AFIO_BASE_ADDR                  0x40010000U
 #define TIM3_BASE_ADDR                  0x40000400U
 #define ADC1_BASE_ADDR                  0x40012400U
+#define DMA1_BASE_ADDR                  0x40020000U
 
 typedef struct {
 	volatile uint32_t GPIOx_CRL;
@@ -87,6 +88,46 @@ typedef struct {
 	volatile uint32_t ADC_DR;
 } ADC_REG;
 
+typedef struct {
+	volatile uint32_t DMA_ISR;
+	volatile uint32_t DMA_IFCR;
+	volatile uint32_t DMA_CCR1;
+	volatile uint32_t DMA_CNDTR1;
+	volatile uint32_t DMA_CPAR1;
+	volatile uint32_t DMA_CMAR1;
+	volatile uint32_t reserved0;
+	volatile uint32_t DMA_CCR2;
+	volatile uint32_t DMA_CNDTR2;
+	volatile uint32_t DMA_CPAR2;
+	volatile uint32_t DMA_CMAR2;
+	volatile uint32_t reserved1;
+	volatile uint32_t DMA_CCR3;
+	volatile uint32_t DMA_CNDTR3;
+	volatile uint32_t DMA_CPAR3;
+	volatile uint32_t DMA_CMAR3;
+	volatile uint32_t reserved2;
+	volatile uint32_t DMA_CCR4;
+	volatile uint32_t DMA_CNDTR4;
+	volatile uint32_t DMA_CPAR4;
+	volatile uint32_t DMA_CMAR4;
+	volatile uint32_t reserved3;
+	volatile uint32_t DMA_CCR5;
+	volatile uint32_t DMA_CNDTR5;
+	volatile uint32_t DMA_CPAR5;
+	volatile uint32_t DMA_CMAR5;
+	volatile uint32_t reserved4;
+	volatile uint32_t DMA_CCR6;
+	volatile uint32_t DMA_CNDTR6;
+	volatile uint32_t DMA_CPAR6;
+	volatile uint32_t DMA_CMAR6;
+	volatile uint32_t reserved5;
+	volatile uint32_t DMA_CCR7;
+	volatile uint32_t DMA_CNDTR7;
+	volatile uint32_t DMA_CPAR7;
+	volatile uint32_t DMA_CMAR7;
+	volatile uint32_t reserved6;
+} DMA_REG;
+
 #define RCC                ((RCC_REG*)RCC_BASE_ADDR)
 #define TIM2             ((TIMER_REG*)TIM2_BASE_ADDR)
 #define GPIOA            ((GPIOA_REG*)GPIOA_BASE_ADDR)
@@ -96,5 +137,6 @@ typedef struct {
 #define AFIO_MAPR        ((volatile uint32_t*)(AFIO_BASE_ADDR + 0x04))
 #define TIM3             ((TIMER_REG*)TIM3_BASE_ADDR)
 #define ADC1             ((ADC_REG*)ADC1_BASE_ADDR)
+#define DMA1             ((DMA_REG*)DMA1_BASE_ADDR)
 
 #endif /* MAIN_H_ */
